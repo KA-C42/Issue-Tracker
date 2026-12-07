@@ -19,6 +19,15 @@ Each demo visitor gets their own guest account, three fake teammates, and a seed
 
 The data is yours alone, so edit or delete anything.
 
+## Code highlights
+
+If you only open a few files:
+
+- **Authorization rules:** [`authorize.ts`](backend/src/api/middleware/authorize.ts) defines small relationship rules and the `anyOf`/`allOf` combinators. [`routes/issues.ts`](backend/src/api/routes/issues.ts) composes them per route: a status change, for example, is allowed for project members who own the project, created the issue, or are assigned to it, or for any member if the issue is unassigned.
+- **Invariants in the database:** [`004_create_project_contributors.sql`](supabase/migrations/004_create_project_contributors.sql) uses triggers to add a project's owner as a member and to block removing them, so no API bug can break either rule.
+- **Authorization tests:** [`issue_routes/patch.test.ts`](backend/tests/integration/issue_routes/patch.test.ts) checks every status and assignee rule against a real Postgres database, including edge cases like an issue creator who has since left the project.
+- **End-to-end tests:** [`members.spec.ts`](frontend/tests/e2e/members.spec.ts) runs an owner and a contributor in separate browser sessions, with page objects for the UI and API calls for setup.
+
 ## Features
 
 - **Accounts:** email/password sign-up and sign-in through Supabase Auth, one-click guest accounts, and username editing from the navbar.
@@ -61,12 +70,12 @@ Testing is risk-driven rather than coverage-driven, per the [test strategy](docs
 
 - **Backend (200+ tests):** Vitest + Supertest integration tests run the API routes against a real Postgres database, reset between tests. They check status codes, authorization rules, and the rules enforced by triggers and constraints. JWTs are signed with locally generated keys, so tests don't depend on Supabase Auth. Middleware has its own unit tests.
 - **Frontend (70+ tests):** component tests with React Testing Library, plus unit tests for the API client, permission helpers, and kanban logic.
-- **End-to-end:** Playwright covers sign-up through project creation and the guest demo flow, in Chromium, Firefox, and WebKit.
+- **End-to-end (25+ tests):** Playwright covers the core user flows: sign-up and sign-in, the guest demo, projects, invites, the kanban board, issue details, comments, and member removal. Each test sets up its data through the API and drives only the UI it's checking, using page objects and per-worker accounts so tests run in parallel. Chromium runs on every PR; Firefox and WebKit run after merge to `main`.
 
 ## CI/CD
 
 - **Quality checks** run on every push and on PRs into `main`: ESLint, Prettier, typecheck, and production builds of both apps.
-- **Tests** run on PRs into and pushes to `main`. The workflow starts a local Supabase stack with the Supabase CLI, runs backend Vitest, frontend Vitest, and Playwright, and uploads the Playwright report as an artifact.
+- **Tests** run on PRs into and pushes to `main`, against a local Supabase stack started with the Supabase CLI. PRs run backend Vitest, frontend Vitest, and Playwright in Chromium. Pushes to `main` run Playwright in Firefox and WebKit, since everything else already passed on the PR. The Playwright report is uploaded as an artifact.
 - **Deploys** come from `main` and wait on CI: Railway holds the API deploy until checks pass, and Vercel Deployment Checks gate the production frontend.
 
 ## API
@@ -144,11 +153,12 @@ The MVP is complete and deployed.
 - [x] CI: quality checks and automated tests
 - [x] Deployment with CI-gated CD (Vercel + Railway)
 - [x] Guest demo with per-visitor seeded workspaces
+- [x] E2E coverage of core user flows
 - [ ] Scheduled cleanup of old guest accounts
 - [ ] "Assigned to me" issue board on the dashboard
 - [ ] Account deactivation in the UI (the API route exists)
 - [ ] Validation pass and visual polish
-- [ ] Wider E2E coverage and accessibility testing
+- [ ] Accessibility testing
 
 ## License
 
