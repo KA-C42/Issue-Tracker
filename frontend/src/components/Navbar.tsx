@@ -6,8 +6,15 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu'
+import { useTheme } from 'next-themes'
 import { useQuery } from '@tanstack/react-query'
 import { profileQueryOptions } from '@/api/profiles'
 import { ArrowDown01Icon } from '@hugeicons/core-free-icons'
@@ -19,6 +26,7 @@ import { EditUsernameForm } from './EditUsernameForm'
 export function Navbar({ pageName }: { pageName: string }) {
   const { signOutProcess } = useAuth()
   const [showEditUsername, setShowEditUsername] = useState(false)
+  const { theme, setTheme } = useTheme()
 
   const profileQuery = useQuery(profileQueryOptions)
 
@@ -58,6 +66,23 @@ export function Navbar({ pageName }: { pageName: string }) {
             <DropdownMenuItem onClick={handleEditProfile}>
               Edit Username
             </DropdownMenuItem>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>Theme</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+                  <DropdownMenuRadioItem value="light">
+                    Light
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="dark">
+                    Dark
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="system">
+                    System
+                  </DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>Sign out</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

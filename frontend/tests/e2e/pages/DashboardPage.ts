@@ -11,6 +11,7 @@ export class DashboardPage {
   readonly accountMenu: Locator
   readonly editUsernameItem: Locator
   readonly signOutItem: Locator
+  readonly themeItem: Locator
   readonly editUsernameDialog: Locator
 
   constructor(page: Page) {
@@ -32,6 +33,8 @@ export class DashboardPage {
       name: 'Edit Username',
     })
     this.signOutItem = page.getByRole('menuitem', { name: 'Sign out' })
+    // opens the Light / Dark / System submenu
+    this.themeItem = page.getByRole('menuitem', { name: 'Theme' })
     this.editUsernameDialog = page.getByRole('dialog', {
       name: 'Edit Username',
     })
@@ -83,5 +86,15 @@ export class DashboardPage {
   async signOut() {
     await this.accountMenu.click()
     await this.signOutItem.click()
+  }
+
+  themeOption(name: 'Light' | 'Dark' | 'System') {
+    return this.page.getByRole('menuitemradio', { name })
+  }
+
+  async pickTheme(name: 'Light' | 'Dark' | 'System') {
+    await this.accountMenu.click()
+    await this.themeItem.click()
+    await this.themeOption(name).click()
   }
 }
