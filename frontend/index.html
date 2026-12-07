@@ -3,6 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Apply the saved/OS theme before first paint to avoid a light flash -->
+    <script>
+      {
+        let theme = 'system'
+        try {
+          // next-themes saves the user's pick under 'theme'
+          theme = localStorage.getItem('theme') ?? 'system'
+        } catch {}
+        const osIsDark = matchMedia('(prefers-color-scheme: dark)').matches
+        const isDark = theme === 'dark' || (theme === 'system' && osIsDark)
+        document.documentElement.classList.toggle('dark', isDark)
+        // native scrollbars and form controls follow the theme too
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+      }
+    </script>
     <link href="/src/style.css" rel="stylesheet" />
     <title>Issue Tracker</title>
     <meta

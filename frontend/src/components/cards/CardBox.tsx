@@ -47,7 +47,7 @@ export default function CardBox<T>({
     <Card
       role="region"
       aria-labelledby={titleId}
-      className="flex max-h-[60svh] flex-col md:h-full md:max-h-none"
+      className="flex max-h-[60svh] flex-col md:h-full md:max-h-none dark:bg-card/50"
     >
       <CardHeader>
         <CardTitle id={titleId} className="text-center font-semibold">
