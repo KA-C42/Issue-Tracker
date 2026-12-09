@@ -7,7 +7,7 @@ A full-stack issue tracker for individuals and small teams: shared projects, use
 [![Quality Checks](https://github.com/KA-C42/Issue-Tracker/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/KA-C42/Issue-Tracker/actions/workflows/quality-checks.yml)
 [![Tests](https://github.com/KA-C42/Issue-Tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/KA-C42/Issue-Tracker/actions/workflows/tests.yml)
 
-<!-- todo: add gif of the site!!-->
+![Trying the demo: accepting an invite, claiming an issue, and dragging it to In Progress](docs/media/issueTrackerGif.gif)
 
 ## Try the demo
 
