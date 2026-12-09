@@ -39,7 +39,7 @@ Issue-Tracker/
 │   │   └── index.ts           # Package entry point — re-exports all schemas/types
 │   └── dist/             # Compiled output (ESM), consumed by backend and frontend
 ├── docs/                 # Architecture, requirements, and test plan
-│   └── diagrams/         # Diagrams used in documentation
+│   └── media/            # Media used in documentation
 ├── .github/workflows/    # Github Actions .yml
 ├── .gitignore            # Ignored files and folders
 ├── LICENSE               # MIT license
